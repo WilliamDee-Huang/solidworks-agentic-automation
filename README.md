@@ -1,0 +1,99 @@
+# SolidWorks Agentic Automation
+
+[简体中文](README.zh-CN.md) | English
+
+An open, reusable pattern for letting an LLM or coding agent operate SolidWorks through
+Python COM. The repository combines deterministic CAD helpers with a guarded agent loop:
+preflight, resource control, modeling, real assembly mates, export, visual review,
+failure recovery, and structured evidence.
+
+This is deliberately not a collection of one-off model generators. Domain-specific
+dimensions, proprietary CAD, simulation data, and private prompts are outside the core.
+
+## What it provides
+
+- Part sketch and feature helpers
+- Assembly components and checked `AddMate5` mates
+- Drawing and common neutral-format export
+- Multi-view preview generation and machine-readable review reports
+- Single-heavyweight-session guard for SolidWorks/ANSYS workflows
+- Atomic event and evidence JSON for reproducible agent runs
+- A workflow state machine that prevents "saved successfully" from meaning "done"
+- COM troubleshooting and migration guidance for Codex, Claude, OpenClaw, and other agents
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A["Natural-language request"] --> B["Inputs, constraints, acceptance checks"]
+  B --> C["Preflight and resource guard"]
+  C --> D["Deterministic Python COM actions"]
+  D --> E["Rebuild, save, export"]
+  E --> F["Preview and evidence review"]
+  F -->|pass| G["Accepted CAD artifacts"]
+  F -->|fail| H["Classify error and recover"]
+  H --> D
+```
+
+## Requirements
+
+- Windows 10/11
+- SolidWorks installed and launched at least once
+- Python 3.9+
+- `pywin32` and `comtypes`
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/sw_preflight.py --no-install
+python scripts/validate_skill.py
+```
+
+## Install as an agent skill
+
+Clone the repository into a skill directory used by your agent, for example:
+
+```text
+%USERPROFILE%\.codex\skills\solidworks-agentic-automation\
+%USERPROFILE%\.agents\skills\solidworks-agentic-automation\
+%USERPROFILE%\.openclaw\skills\solidworks-agentic-automation\
+```
+
+The root `SKILL.md` is the agent entry point. Scripts can also be imported directly:
+
+```python
+import sys
+sys.path.insert(0, r"C:\path\to\solidworks-agentic-automation\scripts")
+
+from sw_connect import mm
+from sw_session import SolidWorksSession
+```
+
+See the [part workflow](examples/agent_loop/build_mounting_plate.py), the
+[real-mate assembly workflow](examples/agent_loop/build_mated_assembly.py), and
+[the migration guide](docs/migration-guide.md).
+
+## Safety and reproducibility
+
+The resource guard never kills an existing process. It blocks conflicting launches and
+expects the agent or user to decide whether an active session belongs to the current job.
+The workflow edits a working copy by default and keeps native CAD, exports, previews, and
+evidence separate.
+
+## Scope
+
+SolidWorks Simulation and external CAE products are not abstracted as stable public APIs
+here. The repository supports controlled CAD handoff and evidence collection; simulation
+automation should live in a separate adapter with its own material, contact, mesh, load,
+license, and solver validation.
+
+## Provenance
+
+The initial COM helper modules were derived from the MIT-licensed
+[`wzyn20051216/solidworks-automation-skill`](https://github.com/wzyn20051216/solidworks-automation-skill).
+This repository adds and reorganizes the agent loop, resource guard, evidence model,
+assembly acceptance rules, recovery playbook, tests, and generic examples. See `NOTICE`.
+
+## License
+
+MIT. SolidWorks is a trademark of Dassault Systemes SolidWorks Corporation. This project
+is independent and is not affiliated with or endorsed by Dassault Systemes.

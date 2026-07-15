@@ -1,0 +1,94 @@
+# SolidWorks Agentic Automation
+
+简体中文 | [English](README.md)
+
+这是一套让 LLM/Agent 通过 Python COM 驱动 SolidWorks 的可迁移范式。它不只是“让
+大模型写一段宏”，而是把环境预检、单实例资源控制、零件/装配建模、真实配合、导出、
+多视角自审查、错误恢复和证据记录串成闭环。
+
+仓库核心不包含鼠笼结构、实验台尺寸、论文、ANSYS 数据或用户私有路径，因此可以迁移
+到安装板、轴承座、夹具、壳体、传动组件等其他机械建模任务。
+
+## 核心能力
+
+- 草图、拉伸、旋转、阵列、圆角等零件特征封装
+- 组件插入与带错误码校验的 `AddMate5` 真实配合
+- 工程图与 STEP/STL/IGES/PDF/DXF 等导出
+- 等轴测/正交预览和机器可读审查报告
+- SolidWorks/ANSYS 单一重型实例守卫
+- 原子写入的事件与证据 JSON
+- 明确的 Agent 状态机，防止把“文件保存了”误判为“任务完成了”
+- COM 报错、中文路径、选择失败、历史特征树和长时间重建的恢复方法
+
+## 技术路线
+
+```mermaid
+flowchart LR
+  A["自然语言需求"] --> B["输入、约束、验收条件"]
+  B --> C["环境预检与资源守卫"]
+  C --> D["确定性 Python COM 建模"]
+  D --> E["重建、保存、导出"]
+  E --> F["预览与证据审查"]
+  F -->|通过| G["交付原生 CAD 和证据"]
+  F -->|失败| H["错误分类、单变量修复"]
+  H --> D
+```
+
+## 环境
+
+- Windows 10/11
+- 已安装并至少启动过一次 SolidWorks
+- Python 3.9+
+- `pywin32`、`comtypes`
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/sw_preflight.py --no-install
+python scripts/validate_skill.py
+```
+
+## 作为 Skill 安装
+
+把仓库克隆到 Agent 能发现的 Skill 目录，例如：
+
+```text
+%USERPROFILE%\.codex\skills\solidworks-agentic-automation\
+%USERPROFILE%\.agents\skills\solidworks-agentic-automation\
+%USERPROFILE%\.openclaw\skills\solidworks-agentic-automation\
+```
+
+根目录的 `SKILL.md` 是 Agent 入口。脚本也可直接导入：
+
+```python
+import sys
+sys.path.insert(0, r"C:\path\to\solidworks-agentic-automation\scripts")
+
+from sw_connect import mm
+from sw_session import SolidWorksSession
+```
+
+零件闭环见 [`build_mounting_plate.py`](examples/agent_loop/build_mounting_plate.py)，真实配合装配闭环见
+[`build_mated_assembly.py`](examples/agent_loop/build_mated_assembly.py)，
+迁移步骤见 [`docs/migration-guide.md`](docs/migration-guide.md)。
+
+## 完成标准
+
+一次运行至少应留下：原始需求与约束、原生 CAD、所需中间格式、重建/特征检查、
+装配配合检查、多视角预览、结构化证据 JSON，以及人工目视确认结果。规则评分只能发现
+明显失败，不能替代对几何意图的检查。
+
+## 边界
+
+仓库不把 SolidWorks Simulation 或 ANSYS 包装成一个“永远可靠”的黑箱接口。外部仿真
+应使用独立适配器，并对材料、接触、网格、载荷、许可证和求解器结果分别验证。本仓库
+负责可靠生成 CAD、完成装配、导出并留下可复现证据。
+
+## 来源与许可
+
+初始 COM 工具模块基于 MIT 许可的
+[`wzyn20051216/solidworks-automation-skill`](https://github.com/wzyn20051216/solidworks-automation-skill)
+二次开发。本仓库新增并重组了 Agent 闭环、资源守卫、证据模型、装配验收、恢复规则、
+测试与通用示例，详见 `NOTICE`。
+
+项目采用 MIT License。SolidWorks 是 Dassault Systemes SolidWorks Corporation 的商标；
+本项目与 Dassault Systemes 无隶属或官方背书关系。
