@@ -52,6 +52,11 @@ python scripts/validate_skill.py
 
 Clone the repository into a skill directory used by your agent, for example:
 
+```powershell
+git clone https://github.com/WilliamDee-Huang/solidworks-agentic-automation.git
+cd solidworks-agentic-automation
+```
+
 ```text
 %USERPROFILE%\.codex\skills\solidworks-agentic-automation\
 %USERPROFILE%\.agents\skills\solidworks-agentic-automation\

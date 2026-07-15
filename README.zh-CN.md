@@ -51,6 +51,11 @@ python scripts/validate_skill.py
 
 把仓库克隆到 Agent 能发现的 Skill 目录，例如：
 
+```powershell
+git clone https://github.com/WilliamDee-Huang/solidworks-agentic-automation.git
+cd solidworks-agentic-automation
+```
+
 ```text
 %USERPROFILE%\.codex\skills\solidworks-agentic-automation\
 %USERPROFILE%\.agents\skills\solidworks-agentic-automation\
