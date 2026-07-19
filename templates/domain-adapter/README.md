@@ -12,6 +12,12 @@ results, and local paths outside the reusable core repository.
 4. Run the core preflight and validation commands from the parent repository.
 5. Add a domain-specific acceptance check before calling the run accepted.
 
+The template loader uses PyYAML. Install it in the domain adapter environment:
+
+```powershell
+python -m pip install PyYAML
+```
+
 ```powershell
 python scripts/sw_preflight.py --no-install
 python scripts/validate_skill.py

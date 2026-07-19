@@ -82,6 +82,21 @@ See the [part workflow](examples/agent_loop/build_mounting_plate.py), the
 For a new mechanical domain, start with the [domain adapter guide](docs/domain-adapters.md)
 and copy the [adapter template](templates/domain-adapter/).
 
+## The transferable pattern
+
+The reusable unit is the contract-and-review loop, not a particular feature tree:
+
+1. Describe intent, confirmed inputs, unknowns, invariants, and acceptance checks.
+2. Let the agent plan, while a deterministic adapter performs COM operations.
+3. Rebuild, save, export, preview, and record evidence after each meaningful stage.
+4. Recover from classified failures with bounded, single-variable retries.
+5. Accept the result only when artifact checks and visual review agree.
+
+This lets the same Skill be adapted to mounting plates, bearing housings, fixtures,
+robot links, gears, enclosures, and other mechanical parts. The domain adapter changes;
+the resource guard, session lifecycle, COM error discipline, evidence model, and review
+gate remain reusable.
+
 ## Safety and reproducibility
 
 The resource guard never kills an existing process. It blocks conflicting launches and
@@ -108,6 +123,10 @@ workflow rules. Keep customer or laboratory artifacts in a separate private adap
 
 The publication hygiene test is intentionally conservative. Run it before publishing a
 domain adapter or opening a pull request.
+
+The repository is public, but a project adapter may remain private. Publish the generic
+core and anonymized examples; keep project CAD and CAE workspaces in a separate private
+repository or local directory.
 
 ## Provenance
 
