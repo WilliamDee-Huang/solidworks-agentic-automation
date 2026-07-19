@@ -1,0 +1,39 @@
+schema_version: 1
+project:
+  name: "replace-with-domain-name"
+  description: "Project-specific SolidWorks adapter"
+  units: "mm"
+
+source:
+  path: null
+  modify_in_place: false
+  working_copy_required: true
+
+inputs:
+  dimensions: {}
+  material: null
+  configuration: null
+  load_cases: []
+
+constraints:
+  interfaces: []
+  invariants: []
+  tolerances: {}
+  expected_body_count: 1
+
+outputs:
+  native_cad: true
+  neutral_formats: ["step"]
+  review_views: ["isometric", "front", "top", "right"]
+  evidence_json: true
+
+acceptance:
+  required_checks:
+    - rebuild_clean
+    - expected_body_count
+    - expected_outputs_exist
+    - previews_created
+    - human_visual_review
+
+assumptions: []
+unknowns: []

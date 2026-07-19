@@ -9,6 +9,9 @@ failure recovery, and structured evidence.
 
 This is deliberately not a collection of one-off model generators. Domain-specific
 dimensions, proprietary CAD, simulation data, and private prompts are outside the core.
+The reusable pattern is the product: an agent turns an intent contract into guarded,
+deterministic CAD actions, then refuses to call the result complete until the artifact
+and its evidence pass review.
 
 ## What it provides
 
@@ -76,6 +79,8 @@ from sw_session import SolidWorksSession
 See the [part workflow](examples/agent_loop/build_mounting_plate.py), the
 [real-mate assembly workflow](examples/agent_loop/build_mated_assembly.py), and
 [the migration guide](docs/migration-guide.md).
+For a new mechanical domain, start with the [domain adapter guide](docs/domain-adapters.md)
+and copy the [adapter template](templates/domain-adapter/).
 
 ## Safety and reproducibility
 
@@ -90,6 +95,19 @@ SolidWorks Simulation and external CAE products are not abstracted as stable pub
 here. The repository supports controlled CAD handoff and evidence collection; simulation
 automation should live in a separate adapter with its own material, contact, mesh, load,
 license, and solver validation.
+
+## Public/private boundary
+
+The public repository contains generic helpers, examples, tests, and anonymized
+workflow rules. Keep customer or laboratory artifacts in a separate private adapter:
+
+- native `.SLDPRT`, `.SLDASM`, and `.SLDDRW` files;
+- ANSYS/SolidWorks Simulation projects and result files;
+- experiment data, loads, material allowables, and unpublished dimensions;
+- personal paths, credentials, license configuration, and screenshots.
+
+The publication hygiene test is intentionally conservative. Run it before publishing a
+domain adapter or opening a pull request.
 
 ## Provenance
 

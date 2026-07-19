@@ -9,6 +9,11 @@ Use this skill when an agent must operate SolidWorks as a tool, not merely write
 The required result is a reproducible CAD artifact plus evidence that it was rebuilt,
 saved, exported, and visually reviewed.
 
+This is a reusable orchestration pattern, not a domain model. Keep project-specific
+geometry, dimensions, materials, loads, optimization objectives, and solver adapters in
+a sibling domain adapter. See `docs/domain-adapters.md` and
+`templates/domain-adapter/`.
+
 ## Operating contract
 
 Before changing CAD, establish:
