@@ -76,6 +76,19 @@ from sw_connect import mm
 from sw_session import SolidWorksSession
 ```
 
+### Local execution is required
+
+This repository is an instruction and automation package, not a remote-control service.
+The agent must run on the same Windows machine and interactive desktop session as
+SolidWorks, with a real shell, Python, filesystem access, and COM access. Uploading the
+repository to a web chat or adding it as knowledge does not grant access to the user's
+drives or SolidWorks installation.
+
+If the agent cannot run `python scripts/sw_preflight.py --no-install`, it must stop and
+say that it can only provide instructions or source code. It must not claim that ZIP,
+CAD, preview, or export files were created or attached. A completed delivery must include
+the verified absolute path, file size, and modification time for every required artifact.
+
 See the [part workflow](examples/agent_loop/build_mounting_plate.py), the
 [real-mate assembly workflow](examples/agent_loop/build_mated_assembly.py), and
 [the migration guide](docs/migration-guide.md).

@@ -72,6 +72,18 @@ from sw_connect import mm
 from sw_session import SolidWorksSession
 ```
 
+### 必须在本机执行
+
+本仓库是一套指令与自动化脚本，不是远程控制服务。Agent 必须运行在安装 SolidWorks 的
+同一台 Windows 电脑、同一个可交互桌面会话中，并真实具备 Shell、Python、本机文件系统
+和 COM 访问能力。仅把仓库上传到网页聊天、知识库或自定义 GPT，不会让模型获得用户磁盘
+或 SolidWorks 的控制权。
+
+如果 Agent 无法真实执行 `python scripts/sw_preflight.py --no-install`，必须停止并明确说明
+当前环境只能提供操作说明或源代码。禁止声称已经生成或附加 ZIP、CAD、预览图和导出文件；
+禁止把普通文本伪装成下载链接，也不能让用户去聊天文件库寻找从未附加的文件。完成交付时，
+必须报告每个产物经过核验的绝对路径、文件大小和修改时间。
+
 零件闭环见 [`build_mounting_plate.py`](examples/agent_loop/build_mounting_plate.py)，真实配合装配闭环见
 [`build_mated_assembly.py`](examples/agent_loop/build_mated_assembly.py)，
 迁移步骤见 [`docs/migration-guide.md`](docs/migration-guide.md)。
