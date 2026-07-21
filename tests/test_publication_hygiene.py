@@ -40,3 +40,16 @@ def test_public_docs_do_not_contain_replacement_characters():
         if chr(0xFFFD) in text:
             findings.append(str(path.relative_to(ROOT)))
     assert not findings, "replacement characters found in public text files:\n" + "\n".join(findings)
+
+
+def test_skill_requires_real_runtime_and_verified_artifact_delivery():
+    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    required_rules = (
+        "## Capability gate",
+        "same interactive Windows session",
+        "Uploading this repository as chat knowledge does not grant",
+        "Do not present plain text as a download link",
+        "absolute paths, sizes, and modification times",
+    )
+    missing = [rule for rule in required_rules if rule not in skill]
+    assert not missing, "runtime or artifact-delivery guardrails missing: " + ", ".join(missing)

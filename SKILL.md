@@ -14,6 +14,29 @@ geometry, dimensions, materials, loads, optimization objectives, and solver adap
 a sibling domain adapter. See `docs/domain-adapters.md` and
 `templates/domain-adapter/`.
 
+## Capability gate
+
+Before claiming that SolidWorks was controlled or that any artifact was created, prove
+that the current runtime can:
+
+- execute a real local shell and Python process;
+- access the requested Windows output directory;
+- import the required COM dependencies; and
+- connect to `SldWorks.Application` in the same interactive Windows session as
+  SolidWorks.
+
+Run `python scripts/sw_preflight.py --no-install` and inspect its actual output. If the
+runtime cannot execute the command, cannot reach the user's filesystem, or cannot access
+the SolidWorks COM session, stop and state that the current environment can only provide
+instructions or source code. Uploading this repository as chat knowledge does not grant
+local shell, filesystem, COM, or desktop access.
+
+Never claim that a file was generated, verified, attached, uploaded, or made downloadable
+unless a tool actually created it and the agent inspected its absolute path, size, and
+modification time. Do not present plain text as a download link, invent an attachment, or
+direct the user to search a chat library for an artifact that the current runtime did not
+attach. Keep the requested filename consistent from creation through delivery.
+
 ## Operating contract
 
 Before changing CAD, establish:
@@ -39,7 +62,8 @@ previews, and evidence reports as separate artifacts.
 8. If a step fails, classify it before retrying: environment, selection, geometry,
    rebuild, export, path/encoding, dialog, timeout, or resource conflict.
 9. Change one variable, retry from the earliest uncertain stage, and record the event.
-10. Finish only when required artifacts and acceptance evidence exist.
+10. Finish only when required artifacts and acceptance evidence exist, and report their
+    verified absolute paths, sizes, and modification times.
 
 Use `scripts/sw_evidence.py` for atomic JSON evidence and
 `scripts/sw_agent_loop.py` for workflow state transitions. See
